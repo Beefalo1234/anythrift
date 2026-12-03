@@ -42,7 +42,7 @@
     var sold = i.status === "sold";
     var priceHtml = sold ? '<span class="pill warn">Sold</span>'
       : i.ship_price != null
-        ? '<div class="price"><span class="ptag">' + money(i.ship_price) + '</span> <small>+ ' + money(i.shipping) + ' shipping</small></div>'
+        ? '<div class="price"><span class="ptag">' + money(i.ship_price) + '</span></div>'
         : '<span class="pill">In-store only</span>';
     return '<a class="card" data-id="' + esc(i.id) + '" href="' + page("item-" + esc(i.id) + ".html") + '">' + photo(i.category, i.title, (i.photos || [])[0]) +
       '<div class="body"><span class="cat">' + esc(i.category) + '</span><h3>' + esc(i.title) + '</h3>' + priceHtml +
@@ -98,7 +98,8 @@
     var ph = it.photos || [];
     if (!ph.length) return photo(it.category, it.title) + '<div class="thumbs">' +
       photo(it.category, "detail") + photo(it.category, "flaw close-up") + photo(it.category, "label") + "</div>";
-    return photo(it.category, it.title, ph[0]) + (ph.length > 1 ? '<div class="thumbs">' +
+    var cr = it.credit ? '<p class="credit">Example photo, not the actual item. <a href="' + esc(it.credit.page) + '" rel="noopener">' + esc(it.credit.by) + '</a>, ' + esc(it.credit.license) + ', via Wikimedia Commons.</p>' : "";
+    return photo(it.category, it.title, ph[0]) + cr + (ph.length > 1 ? '<div class="thumbs">' +
       ph.slice(1, 7).map(function (s, n) { return photo(it.category, it.title + " photo " + (n + 2), s); }).join("") + "</div>" : "");
   }
 
@@ -195,21 +196,17 @@
       var buy = isLink(it.payment_link)
         ? '<a class="btn primary" href="' + esc(it.payment_link) + '" rel="noopener">Buy &amp; ship</a>'
         : '<span class="btn primary" role="button" aria-disabled="true" title="Checkout isn\'t connected yet">Checkout coming soon</span>';
-      var hold = isLink(it.hold_link)
-        ? '<a class="btn ghost" href="' + esc(it.hold_link) + '" rel="noopener">Hold it for me · ' + money(it.hold_fee) + '</a>'
-        : '<span class="btn ghost" role="button" aria-disabled="true">Holds coming soon · ' + money(it.hold_fee) + "</span>";
       var tag = sold
         ? '<div class="tag"><span class="pill warn">Sold</span><p class="fine">This one found a home. <a href="' + page("index.html") + '">See what else is in the shop</a>.</p></div>'
         : '<div class="tag">' +
             (canShip
-              ? '<div class="price">' + money(it.ship_price) + ' <small>+ ' + money(it.shipping) + ' shipping</small></div>' +
-                '<p class="fine">Ships within 7–9 days from Westchester, NY. Your card is only charged once we confirm the item is still on the shelf.</p>' +
+              ? '<div class="price">' + money(it.ship_price) + ' <small>+ shipping, shown at checkout</small></div>' +
+                '<p class="fine">Ships within 7–9 days from Westchester, NY. Every item was on the shelf when we listed it, and we check our shops in person every week. If it ever sold in the store before we got there, your card is never charged.</p>' +
                 buy +
                 '<p class="fine">By buying you agree to our <a href="' + page("returns.html") + '">returns policy</a>: full refund if it isn\'t as described; change-of-mind returns within 7 days, with return shipping and a $5 restocking fee paid by you.</p>'
               : '<span class="pill">In-store only</span><p class="fine">This one isn\'t available for shipping. You can see it in person at the shop below.</p>') +
             '<div class="instore"><strong>' + PIN + "Also at " + esc(it.store) + ", " + esc(it.town) + '</strong>' +
-            '<p class="fine">See it in person and pay the shop\'s price at the register. Want it held for 48 hours first?</p>' + hold +
-            '<p class="fine">Hold fees are non-refundable unless the shop couldn\'t hold the item, in which case you get a full refund.</p></div>' +
+            '<p class="fine">Live nearby? Go see it in person and pay the shop\'s own price at the register.</p></div>' +
           "</div>";
       box.innerHTML =
         '<p class="back"><a href="' + page("index.html") + '">← Back to the shop</a></p>' +

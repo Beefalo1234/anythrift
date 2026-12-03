@@ -156,8 +156,7 @@
     var how = line("Market (delivered)", m(p.market), "Usually sells for " + m(p.sold) + " + what those buyers paid to ship (" + m(p.their) + ").") +
       line("Highest you can list", m(p.ceil), "<code>" + Math.round(SET.pct * 100) + "% × " + m(p.market) + " − your shipping " + m(p.ship) + "</code>.") +
       line("Lowest that still pays", m(p.floor), "Where profit is exactly " + m(SET.min_profit) + " after every cost.") +
-      (p.ok ? line("List at", m(p.price), "Highest price, rounded down to a clean $0.50." + (pub.ship_price != null && pub.ship_price !== p.price ? " The site currently shows " + m(pub.ship_price) + " (built with the decided rules)." : "")) : line("Would need to sell for", m(p.needs), "Sold price needed (with " + m(p.their) + " buyer shipping) for this to work.")) +
-      line("Hold fee (locals)", m(p.hold), "$3 if the tag is under $30, else $5. $1 goes to the shop; Stripe takes ~" + m(r2(p.hold * SET.card_pct + SET.card_fixed)) + ".");
+      (p.ok ? line("List at", m(p.price), "Highest price, rounded down to a clean $0.50." + (pub.ship_price != null && pub.ship_price !== p.price ? " The site currently shows " + m(pub.ship_price) + " (built with the decided rules)." : "")) : line("Would need to sell for", m(p.needs), "Sold price needed (with " + m(p.their) + " buyer shipping) for this to work."));
     return '<section class="dev-layer dv-panel" data-for="' + esc(id) + '"><h2>The math <small>dev only</small></h2><div class="dv-cols">' +
       '<div class="dv-box"><h3>' + (p.ok ? "Listed at " + m(p.price) + " + " + m(p.ship) + " shipping" : "In-store only") + '</h3><p class="fine">Tap any line to see how it\'s worked out.</p><div class="dv-math">' + math + "</div></div>" +
       '<div class="dv-box"><h3>How the price was set</h3><div class="dv-math">' + how + "</div>" +

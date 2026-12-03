@@ -73,6 +73,15 @@ window.ANYTHRIFT = {
       "lat": 41.0335,
       "lng": -73.764,
       "hours": "Tue–Thu 10–2"
+    },
+    {
+      "id": "S0",
+      "name": "examplestore1",
+      "town": "Mamaroneck",
+      "kind": "Example store",
+      "lat": 40.9487,
+      "lng": -73.7326,
+      "hours": "Example hours"
     }
   ],
   "items": [
@@ -87,11 +96,15 @@ window.ANYTHRIFT = {
       "measurements": "8.5 in wide x 4.5 in tall",
       "description": "Turquoise-on-white Amish Butterprint. Oven-safe glass.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/1/18/Pyrex1_%282%29.jpg"
+      ],
+      "credit": {
+        "by": "Melissa Highton",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Pyrex1_(2).jpg"
+      },
       "ship_price": null
     },
     {
@@ -105,11 +118,15 @@ window.ANYTHRIFT = {
       "measurements": "21 in tall",
       "description": "Tested and works. Cord in good shape.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 14.31,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/British_Brass_Banker%27s_Lamp._Patented_in_1929.jpg/960px-British_Brass_Banker%27s_Lamp._Patented_in_1929.jpg"
+      ],
+      "credit": {
+        "by": "BFP1",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:British_Brass_Banker%27s_Lamp._Patented_in_1929.jpg"
+      },
       "ship_price": 53.5
     },
     {
@@ -123,11 +140,15 @@ window.ANYTHRIFT = {
       "measurements": "Pit to pit 22 in; length 29 in",
       "description": "Blue and green plaid virgin wool. Made in USA tag.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.18,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Bias_yoke_flannel_shirt_back.jpg/960px-Bias_yoke_flannel_shirt_back.jpg"
+      ],
+      "credit": {
+        "by": "kellyhogaboom",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Bias_yoke_flannel_shirt_back.jpg"
+      },
       "ship_price": 41.5
     },
     {
@@ -141,11 +162,15 @@ window.ANYTHRIFT = {
       "measurements": "7 in diameter",
       "description": "Enameled cast iron with lid.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 14.31,
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/0/0f/LCSauce_%282%29.jpg"
+      ],
+      "credit": {
+        "by": "Melissa Highton",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:LCSauce_(2).jpg"
+      },
       "ship_price": 55.0
     },
     {
@@ -159,11 +184,15 @@ window.ANYTHRIFT = {
       "measurements": "Pit to pit 23 in; length 25 in",
       "description": "Classic medium wash; all buttons present.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.97,
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/0/03/Denim_jacket.jpg"
+      ],
+      "credit": {
+        "by": "Lucius Kwok",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Denim_jacket.jpg"
+      },
       "ship_price": 57.0
     },
     {
@@ -177,11 +206,15 @@ window.ANYTHRIFT = {
       "measurements": "4 in tall each",
       "description": "Speckled blue glaze. Dishwasher safe.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 12.71,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coffee_mugs_cups.jpg/960px-Coffee_mugs_cups.jpg"
+      ],
+      "credit": {
+        "by": "Jon Sullivan",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Coffee_mugs_cups.jpg"
+      },
       "ship_price": null
     },
     {
@@ -195,11 +228,15 @@ window.ANYTHRIFT = {
       "measurements": "9 x 6.5 x 2 in",
       "description": "Brown pebbled leather, adjustable strap.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.18,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Leather_handbag_by_Les_cuirs_d%27Agathe_%28DSC07738%29.jpg/960px-Leather_handbag_by_Les_cuirs_d%27Agathe_%28DSC07738%29.jpg"
+      ],
+      "credit": {
+        "by": "Trougnouf (Benoit Brummer)",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d%27Agathe_(DSC07738).jpg"
+      },
       "ship_price": 49.0
     },
     {
@@ -213,11 +250,15 @@ window.ANYTHRIFT = {
       "measurements": "Each about 8 x 5 in",
       "description": "Birds, trees, wildflowers and mushrooms. No library stamps.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Peterson_Field_Guide_to_Birds.jpg/960px-Peterson_Field_Guide_to_Birds.jpg"
+      ],
+      "credit": {
+        "by": "Grungaloo",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Peterson_Field_Guide_to_Birds.jpg"
+      },
       "ship_price": 14.0
     },
     {
@@ -231,11 +272,15 @@ window.ANYTHRIFT = {
       "measurements": "1.5 qt",
       "description": "Classic Blue Cornflower pattern with glass lid.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Corningware_casserole_dishes.jpg/960px-Corningware_casserole_dishes.jpg"
+      ],
+      "credit": {
+        "by": "Splarka",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Corningware_casserole_dishes.jpg"
+      },
       "ship_price": 21.0
     },
     {
@@ -249,11 +294,8 @@ window.ANYTHRIFT = {
       "measurements": "Pit to pit 24 in",
       "description": "Snap-T style in navy and teal.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
       "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.18,
       "ship_price": 44.0
     },
     {
@@ -267,11 +309,15 @@ window.ANYTHRIFT = {
       "measurements": "18 x 12 in",
       "description": "Mid-century teak with brass handles.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Wooden_Tray.jpg/960px-Wooden_Tray.jpg"
+      ],
+      "credit": {
+        "by": "Nabunje Leticia",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Wooden_Tray.jpg"
+      },
       "ship_price": 39.5
     },
     {
@@ -285,11 +331,15 @@ window.ANYTHRIFT = {
       "measurements": "Folded 7 x 4 x 1 in",
       "description": "Leather and chrome. Sold as untested.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 5,
-      "shipping": 9.97,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Polaroid_SX-70_%284462345243%29.jpg/960px-Polaroid_SX-70_%284462345243%29.jpg"
+      ],
+      "credit": {
+        "by": "Thomas Backa",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Polaroid_SX-70_(4462345243).jpg"
+      },
       "ship_price": 119.0
     },
     {
@@ -303,11 +353,15 @@ window.ANYTHRIFT = {
       "measurements": "15 x 11 in",
       "description": "Retired floral pattern.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.18,
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/8/89/Totebag.jpg"
+      ],
+      "credit": {
+        "by": "Duphyc",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Totebag.jpg"
+      },
       "ship_price": 16.0
     },
     {
@@ -321,11 +375,15 @@ window.ANYTHRIFT = {
       "measurements": "10.5 in",
       "description": "Mixed colors: turquoise, cobalt, yellow, red.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 14.31,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Fiesta_Classic_Set_in_Meadow.jpg/960px-Fiesta_Classic_Set_in_Meadow.jpg"
+      ],
+      "credit": {
+        "by": "The Marmot",
+        "license": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fiesta_Classic_Set_in_Meadow.jpg"
+      },
       "ship_price": 36.5
     },
     {
@@ -339,11 +397,15 @@ window.ANYTHRIFT = {
       "measurements": "Size 8 women's",
       "description": "Classic 8-inch boots, leather uppers.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/BeanBoots.jpg/960px-BeanBoots.jpg"
+      ],
+      "credit": {
+        "by": "Tom Fish",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:BeanBoots.jpg"
+      },
       "ship_price": 62.5
     },
     {
@@ -357,11 +419,15 @@ window.ANYTHRIFT = {
       "measurements": "9 in tall",
       "description": "Solid brass, felted bottoms.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.97,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Carnegie_Museum_of_Art_-_candlesticks_5a.JPG/960px-Carnegie_Museum_of_Art_-_candlesticks_5a.JPG"
+      ],
+      "credit": {
+        "by": "Piotrus",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Carnegie_Museum_of_Art_-_candlesticks_5a.JPG"
+      },
       "ship_price": 25.5
     },
     {
@@ -375,11 +441,15 @@ window.ANYTHRIFT = {
       "measurements": "10 in tall",
       "description": "Signed on base. Speckled celadon glaze.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Ceramic_vase_%282024-02-06%29_01.jpg/960px-Ceramic_vase_%282024-02-06%29_01.jpg"
+      ],
+      "credit": {
+        "by": "Vyacheslav Kirillin",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Ceramic_vase_(2024-02-06)_01.jpg"
+      },
       "ship_price": 20.0
     },
     {
@@ -393,11 +463,15 @@ window.ANYTHRIFT = {
       "measurements": "Standard",
       "description": "Tested: powers on, plays.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 5,
-      "shipping": 9.18,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Game-Boy-Color-FL.jpg/960px-Nintendo-Game-Boy-Color-FL.jpg"
+      ],
+      "credit": {
+        "by": "Evan-Amos",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.jpg"
+      },
       "ship_price": 61.0
     },
     {
@@ -411,11 +485,15 @@ window.ANYTHRIFT = {
       "measurements": "60 x 70 in",
       "description": "Red and green tartan, fringed edges.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 11.11,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Blanket_%28AM_2007.16.1-2%29.jpg/960px-Blanket_%28AM_2007.16.1-2%29.jpg"
+      ],
+      "credit": {
+        "by": "Auckland Museum",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Blanket_(AM_2007.16.1-2).jpg"
+      },
       "ship_price": 35.5
     },
     {
@@ -429,11 +507,15 @@ window.ANYTHRIFT = {
       "measurements": "10.5 in",
       "description": "Smooth cooking surface; ready to re-season.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 14.31,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Griswold_cast_iron_skillet.jpg/960px-Griswold_cast_iron_skillet.jpg"
+      ],
+      "credit": {
+        "by": "NMorales (WMF)",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Griswold_cast_iron_skillet.jpg"
+      },
       "ship_price": 31.5
     },
     {
@@ -447,11 +529,15 @@ window.ANYTHRIFT = {
       "measurements": "9 x 6 in",
       "description": "Hardcover, no dust jacket.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.97,
+      "photos": [
+        "https://upload.wikimedia.org/wikipedia/commons/d/d4/Cooking_For_the_Freezer_by_Myra_Waldo.jpg"
+      ],
+      "credit": {
+        "by": "Bill Hughes",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg"
+      },
       "ship_price": null
     },
     {
@@ -465,11 +551,15 @@ window.ANYTHRIFT = {
       "measurements": "Pit to pit 21 in",
       "description": "Cream cable knit, embroidered pony.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.18,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Epping_Foresters_Cricket_Club_Jersey_cable_knit_cricket_pullover.jpg/960px-Epping_Foresters_Cricket_Club_Jersey_cable_knit_cricket_pullover.jpg"
+      ],
+      "credit": {
+        "by": "Acabashi",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Epping_Foresters_Cricket_Club_Jersey_cable_knit_cricket_pullover.jpg"
+      },
       "ship_price": 35.5
     },
     {
@@ -483,11 +573,15 @@ window.ANYTHRIFT = {
       "measurements": "16 in tall",
       "description": "Clear glass on wooden base.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 12.71,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/WLA_nyhistorical_1894_hurricane_lamp.jpg/960px-WLA_nyhistorical_1894_hurricane_lamp.jpg"
+      ],
+      "credit": {
+        "by": "the_adverse_possessors",
+        "license": "CC BY 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:WLA_nyhistorical_1894_hurricane_lamp.jpg"
+      },
       "ship_price": null
     },
     {
@@ -501,12 +595,191 @@ window.ANYTHRIFT = {
       "measurements": "7.5 x 4 in",
       "description": "British tan leather, zip coin pocket.",
       "payment_link": "",
-      "hold_link": "",
       "status": "listed",
-      "photos": [],
-      "hold_fee": 3,
-      "shipping": 9.18,
+      "photos": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Leather_bi-fold_wallet_by_Eugene_Pik_%282021%29_04.jpg/960px-Leather_bi-fold_wallet_by_Eugene_Pik_%282021%29_04.jpg"
+      ],
+      "credit": {
+        "by": "Eugenepik",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_04.jpg"
+      },
       "ship_price": 27.0
+    },
+    {
+      "id": "AT-0102",
+      "title": "Lauren Ralph Lauren Boys Black Dress Pants 14R 27W Flat Front Suit Separates",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "A few small whitish spots on the front of one leg (close-up in photos).",
+      "measurements": "Tagged 14R / 27\" waist. (Add measured waist flat x2, inseam, and rise in inches before listing.)",
+      "description": "Lauren Ralph Lauren boys' black dress pants, size 14 Regular (27\" waist). Flat front, belt loops, button-tab waist with hook closure and zip fly, back button-through pocket, striped waistband lining. 65% polyester / 35% rayon, dry clean only. Great for school uniform, church, weddings or concerts.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [
+        "photo-AT-0102-1.jpg",
+        "photo-AT-0102-2.jpg",
+        "photo-AT-0102-3.jpg",
+        "photo-AT-0102-4.jpg",
+        "photo-AT-0102-5.jpg"
+      ],
+      "ship_price": 11.0
+    },
+    {
+      "id": "AT-0103",
+      "title": "Vineyard Vines Boys Whale Shirt Medium 12-14 Blue White Gingham Button Down",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "",
+      "measurements": "Boys M (12-14). (Add pit-to-pit and length in inches before listing.)",
+      "description": "Vineyard Vines by Shep & Ian boys' \"Whale Shirt\" in classic blue and white gingham. Button-down collar, long sleeves with button cuffs, embroidered navy whale logo on the chest, back box pleat. 100% cotton. Boys size M (12-14).",
+      "payment_link": "",
+      "status": "live",
+      "photos": [
+        "photo-AT-0103-1.jpg",
+        "photo-AT-0103-2.jpg",
+        "photo-AT-0103-3.jpg",
+        "photo-AT-0103-4.jpg",
+        "photo-AT-0103-5.jpg",
+        "photo-AT-0103-6.jpg"
+      ],
+      "ship_price": 13.0
+    },
+    {
+      "id": "AT-0101",
+      "title": "Cincinnati Open Tennis T-Shirt Small White Tennis Ball Guy Ohio Ahead NWT",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "New with tags",
+      "flaws": "",
+      "measurements": "Size Small. (Add pit-to-pit and length in inches before listing.)",
+      "description": "Official Cincinnati Open tennis tournament tee by Ahead (\"Pembrook Tennis Ball Guy\" style). White crew neck with a large navy and light-blue \"Cincinnati Open / Ohio\" print on the back featuring the retro tennis ball mascot, and a small round Cincinnati Open globe logo on the front chest. New with tags, never worn; original $36 retail tag attached.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [
+        "photo-AT-0101-1.jpg",
+        "photo-AT-0101-2.jpg",
+        "photo-AT-0101-3.jpg"
+      ],
+      "ship_price": 11.0
+    },
+    {
+      "id": "AT-0104",
+      "title": "Billabong Carter Stretch Chino Pants Boys Size 24 Black",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "",
+      "measurements": "Boys size 24 (24\" waist)",
+      "description": "Billabong \"Carter Stretch\" boys' chino pants in black. Stretch twill, zip fly with logo button, slant front pockets, back welt pockets.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [
+        "photo-AT-0104-1.jpg",
+        "photo-AT-0104-2.jpg",
+        "photo-AT-0104-3.jpg"
+      ],
+      "ship_price": 7.72
+    },
+    {
+      "id": "AT-0105",
+      "title": "Reebok LaDainian Tomlinson #21 NY Jets Jersey Kids M (5-6)",
+      "category": "Collectibles",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "",
+      "measurements": "Kids M (5-6)",
+      "description": "Reebok NFL Equipment kids' replica jersey, New York Jets #21 LaDainian Tomlinson (2010-11). Screen-printed name and numbers.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [
+        "photo-AT-0105-1.jpg",
+        "photo-AT-0105-2.jpg",
+        "photo-AT-0105-3.jpg"
+      ],
+      "ship_price": 12.0
+    },
+    {
+      "id": "AT-0106",
+      "title": "Nike x KAWS Brooklyn Nets City Edition Hoodie Dark Grey Mens M (NWT)",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "New with tags",
+      "flaws": "",
+      "measurements": "Men's M",
+      "description": "Nike x KAWS Brooklyn Nets City Edition pullover hoodie, style FB4812-070. New with tags ($75 retail).",
+      "payment_link": "",
+      "status": "live",
+      "photos": [],
+      "ship_price": 36.5
+    },
+    {
+      "id": "AT-0107",
+      "title": "Nike Sportswear Tech Fleece Full Zip Hoodie Boys M Black",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "",
+      "measurements": "Boys / youth M",
+      "description": "Nike Tech Fleece full-zip hoodie, black. Zip pockets, fitted hood.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [],
+      "ship_price": 22.5
+    },
+    {
+      "id": "AT-0108",
+      "title": "Robert Graham Boys Button Down Shirt M (10-12) Blue Medallion",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "One small light-brown spot on the front near the placket",
+      "measurements": "Boys M (10-12)",
+      "description": "Robert Graham boys' long-sleeve shirt, 100% cotton, houndstooth contrast collar and flip cuffs, \"Knowledge Wisdom Truth\" embroidery.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [],
+      "ship_price": 12.0
+    },
+    {
+      "id": "AT-0109",
+      "title": "UCLA Bruins Hoodie Adult S Navy Script Logo (Bruin Basic Threads)",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "",
+      "measurements": "Size: Adult S (tag reads S/P/CH)",
+      "description": "UCLA Bruins pullover hoodie by Bruin Basic Threads, navy with blue Ucla script.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [],
+      "ship_price": 11.5
+    },
+    {
+      "id": "AT-0110",
+      "title": "Carhartt Built To Last Hoodie Men's S Relaxed Fit Cream Back Circle Logo",
+      "category": "Clothing",
+      "store": "examplestore1",
+      "town": "Mamaroneck",
+      "condition": "Pre-owned",
+      "flaws": "",
+      "measurements": "Size: Men's S (Relaxed Fit), per the size tag",
+      "description": "Carhartt pullover hoodie in cream, large \"Built To Last\" circle C logo on the back.",
+      "payment_link": "",
+      "status": "live",
+      "photos": [],
+      "ship_price": 14.0
     }
   ]
 };
