@@ -201,9 +201,9 @@
         : '<div class="tag">' +
             (canShip
               ? '<div class="price">' + money(it.ship_price) + ' <small>+ shipping, shown at checkout</small></div>' +
-                '<p class="fine">Ships within 7–9 days from Westchester, NY. Every item was on the shelf when we listed it, and we check our shops in person every week. If it ever sold in the store before we got there, your card is never charged.</p>' +
+                '<p class="fine">Ships within 7–9 days from Westchester, NY. The moment you order, the shop is told to set it aside for you. In the rare case it already sold in the store, you get a full refund.</p>' +
                 buy +
-                '<p class="fine">By buying you agree to our <a href="' + page("returns.html") + '">returns policy</a>: full refund if it isn\'t as described; change-of-mind returns within 7 days, with return shipping and a $5 restocking fee paid by you.</p>'
+                '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a></p>'
               : '<span class="pill">In-store only</span><p class="fine">This one isn\'t available for shipping. You can see it in person at the shop below.</p>') +
             '<div class="instore"><strong>' + PIN + "Also at " + esc(it.store) + ", " + esc(it.town) + '</strong>' +
             '<p class="fine">Live nearby? Go see it in person and pay the shop\'s own price at the register.</p></div>' +
