@@ -30,11 +30,13 @@ function boot() {
     Electronics: '<rect x="10" y="20" width="44" height="28" rx="4"/><circle cx="32" cy="34" r="8"/><path d="M22 20l4-6h12l4 6"/>'
   };
   var TINT = { Kitchen: "t1", "Home decor": "t2", Clothing: "t3", Accessories: "t4", Books: "t5", Electronics: "t6" };
-  function photo(cat, label, src) {
-    if (src) return '<div class="photo"><img src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy"></div>';
+  var STAMP = '<div class="sold-stamp" aria-hidden="true"><b>Sold</b></div>';
+  function photo(cat, label, src, sold) {
+    var st = sold ? STAMP : "", cls = sold ? " is-sold" : "";
+    if (src) return '<div class="photo' + cls + '"><img src="' + esc(src) + '" alt="' + esc(label) + (sold ? " (sold)" : "") + '" loading="lazy">' + st + "</div>";
     var p = ICONS[cat] || '<rect x="14" y="14" width="36" height="36" rx="4"/>';
-    return '<div class="photo ' + (TINT[cat] || "") + '" role="img" aria-label="Photo placeholder: ' + esc(label) + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + p +
-      "</svg><span>Photo coming</span></div>";
+    return '<div class="photo ' + (TINT[cat] || "") + cls + '" role="img" aria-label="Photo placeholder: ' + esc(label) + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + p +
+      "</svg>" + (sold ? "" : "<span>Photo coming</span>") + st + "</div>";
   }
   var PIN = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>';
 
@@ -44,7 +46,7 @@ function boot() {
       : i.ship_price != null
         ? '<div class="price"><span class="ptag">' + money(i.ship_price) + '</span></div>'
         : '<span class="pill">In-store only</span>';
-    return '<a class="card" data-id="' + esc(i.id) + '" href="' + page("item-" + esc(i.id) + ".html") + '">' + photo(i.category, i.title, (i.photos || [])[0]) +
+    return '<a class="card" data-id="' + esc(i.id) + '" href="' + page("item-" + esc(i.id) + ".html") + '">' + photo(i.category, i.title, (i.photos || [])[0], sold) +
       '<div class="body"><span class="cat">' + esc(i.category) + '</span><h3>' + esc(i.title) + '</h3>' + priceHtml +
       '<div class="meta">' + PIN + esc(i.store) + ", " + esc(i.town) + "</div></div></a>";
   }
@@ -96,10 +98,11 @@ function boot() {
 
   function gallery(it) {
     var ph = it.photos || [];
-    if (!ph.length) return photo(it.category, it.title) + '<div class="thumbs">' +
+    var sold = it.status === "sold";
+    if (!ph.length) return photo(it.category, it.title, null, sold) + '<div class="thumbs">' +
       photo(it.category, "detail") + photo(it.category, "flaw close-up") + photo(it.category, "label") + "</div>";
     var cr = it.credit ? '<p class="credit">Example photo, not the actual item. <a href="' + esc(it.credit.page) + '" rel="noopener">' + esc(it.credit.by) + '</a>, ' + esc(it.credit.license) + ', via Wikimedia Commons.</p>' : "";
-    return photo(it.category, it.title, ph[0]) + cr + (ph.length > 1 ? '<div class="thumbs">' +
+    return photo(it.category, it.title, ph[0], sold) + cr + (ph.length > 1 ? '<div class="thumbs">' +
       ph.slice(1, 7).map(function (s, n) { return photo(it.category, it.title + " photo " + (n + 2), s); }).join("") + "</div>" : "");
   }
 

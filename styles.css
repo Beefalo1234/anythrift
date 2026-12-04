@@ -180,3 +180,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 .pin-form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .75rem 0; }
 .pin-form input { font-size: 1.4rem; letter-spacing: .3em; width: 6.5rem; padding: .5rem .6rem; border: 1px solid #c9c2b4; border-radius: 10px; }
 .scan-err { color: #a23b2a; }
+
+/* SOLD stamp over the main photo (shop cards + item page) */
+.photo{container-type:inline-size}
+.photo.is-sold img,.photo.is-sold svg{filter:grayscale(.55) brightness(.97)}
+.sold-stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:rgba(255,255,255,.18)}
+.sold-stamp b{font:800 2.6rem/1 "Bricolage Grotesque",Arial,sans-serif;font-size:19cqw;text-transform:uppercase;letter-spacing:.05em;
+  color:#c8102e;border:.11em solid #c8102e;border-radius:.14em;padding:.04em .28em .08em;transform:rotate(-12deg);
+  background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 .045em #fff,inset 0 0 0 .085em #c8102e;
+  -webkit-mask-image:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.82) 2px 3px);
+  mask-image:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,rgba(0,0,0,.82) 2px 3px)}
