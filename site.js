@@ -209,7 +209,7 @@ function boot() {
                 '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a></p>'
               : '<span class="pill">In-store only</span><p class="fine">This one isn\'t available for shipping. You can see it in person at the shop below.</p>') +
             '<div class="instore"><strong>' + PIN + "Also at " + esc(it.store) + ", " + esc(it.town) + '</strong>' +
-            '<p class="fine">Live nearby? Go see it in person and pay the shop\'s own price at the register.</p></div>' +
+            '<p class="fine">Live nearby? Go see it in person and pay the shop directly at the register.</p></div>' +
           "</div>";
       box.innerHTML =
         '<p class="back"><a href="' + page("index.html") + '">← Back to the shop</a></p>' +

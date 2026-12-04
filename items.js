@@ -357,7 +357,7 @@ window.ANYTHRIFT = {
       "measurements": "Folded 7 x 4 x 1 in",
       "description": "Leather and chrome. Sold as untested.",
       "payment_link": "",
-      "status": "listed",
+      "status": "sold",
       "sold_hash": "47ae60ef22811f25",
       "photos": [
         "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Polaroid_SX-70_%284462345243%29.jpg/960px-Polaroid_SX-70_%284462345243%29.jpg"
