@@ -763,7 +763,14 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "de034b4cf3ef535a",
-      "photos": [],
+      "photos": [
+        "photo-AT-0106-1.jpg",
+        "photo-AT-0106-2.jpg",
+        "photo-AT-0106-3.jpg",
+        "photo-AT-0106-4.jpg",
+        "photo-AT-0106-5.jpg",
+        "photo-AT-0106-6.jpg"
+      ],
       "ship_price": 36.5
     },
     {
@@ -779,7 +786,14 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "0f5181b50246abed",
-      "photos": [],
+      "photos": [
+        "photo-AT-0107-1.jpg",
+        "photo-AT-0107-2.jpg",
+        "photo-AT-0107-3.jpg",
+        "photo-AT-0107-4.jpg",
+        "photo-AT-0107-5.jpg",
+        "photo-AT-0107-6.jpg"
+      ],
       "ship_price": 22.5
     },
     {
@@ -795,7 +809,15 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "b9380c5150877c3d",
-      "photos": [],
+      "photos": [
+        "photo-AT-0108-1.jpg",
+        "photo-AT-0108-2.jpg",
+        "photo-AT-0108-3.jpg",
+        "photo-AT-0108-4.jpg",
+        "photo-AT-0108-5.jpg",
+        "photo-AT-0108-6.jpg",
+        "photo-AT-0108-7.jpg"
+      ],
       "ship_price": 12.0
     },
     {
@@ -811,7 +833,13 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "27e731cf4560f171",
-      "photos": [],
+      "photos": [
+        "photo-AT-0109-1.jpg",
+        "photo-AT-0109-2.jpg",
+        "photo-AT-0109-3.jpg",
+        "photo-AT-0109-4.jpg",
+        "photo-AT-0109-5.jpg"
+      ],
       "ship_price": 11.5
     },
     {
@@ -827,7 +855,12 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "03dd6a6d4a890224",
-      "photos": [],
+      "photos": [
+        "photo-AT-0110-1.jpg",
+        "photo-AT-0110-2.jpg",
+        "photo-AT-0110-3.jpg",
+        "photo-AT-0110-4.jpg"
+      ],
       "ship_price": 14.0
     }
   ]
