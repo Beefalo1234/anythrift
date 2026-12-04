@@ -1,7 +1,7 @@
 /* anythrift storefront. Reads window.ANYTHRIFT (items.js).
    Pages are shared with the dev copy: when <body class="is-dev"> every link points at the dev-* pages,
    and "at:render" events let dev.js add its layer on top. */
-(function () {
+function boot() {
   var D = window.ANYTHRIFT || { items: [], stores: [], sample: false };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -224,5 +224,139 @@
     show();
   }
 
-  if (!grid && !mapEl && !box) fire("page");
+  // sold.html: the page a shop's cashier opens by scanning the QR on an anythrift tag.
+  var scan = $("#sold-scan");
+  if (scan) {
+    var qs = new URLSearchParams(location.search), sid = (qs.get("i") || "").toUpperCase(), code = (qs.get("c") || "").toUpperCase();
+    var sit = D.items.filter(function (i) { return i.id.toUpperCase() === sid; })[0];
+    var feed = D.sold_feed || {};
+    var shop = sit && (D.stores || []).filter(function (s) { return s.name === sit.store; })[0];
+    var pinKey = shop ? "at_pin_" + shop.id : "", pin = "";
+    try { pin = localStorage.getItem(pinKey) || ""; } catch (e) {}
+    var send = function (value) {
+      var body = new URLSearchParams();
+      body.append(feed.e_item, sit.id); body.append(feed.e_code, value + "|" + pin);
+      return fetch(feed.form, { method: "POST", mode: "no-cors", body: body });
+    };
+    var head = function () {
+      return (sit.photos && sit.photos[0] ? '<img class="scan-photo" src="' + esc(sit.photos[0]) + '" alt="">' : "") +
+        '<p class="cat">' + esc(sit.id) + " · " + esc(sit.store) + "</p><h1>" + esc(sit.title) + "</h1>";
+    };
+    var done = function (msg) {
+      scan.innerHTML = head() + '<p class="scan-ok">' + msg + "</p>" +
+        '<p class="fine">Scanned by mistake? <button type="button" class="linkish" id="scan-undo">Undo</button></p>';
+      $("#scan-undo").addEventListener("click", function () {
+        this.disabled = true;
+        send("UNDO:" + code).then(function () { sit.status = ""; ask(); }, function () { scan.insertAdjacentHTML("beforeend", '<p class="fine">Couldn\'t reach the internet. Try again in a moment.</p>'); });
+      });
+    };
+    var askPin = function (wrong) {
+      scan.innerHTML = head() +
+        '<p class="lede">Shop staff: enter your shop\'s 4-digit anythrift PIN. This phone will remember it, so you only do this once.</p>' +
+        '<form id="pin-form" class="pin-form"><label for="pin-in">Shop PIN</label>' +
+        '<input id="pin-in" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required>' +
+        '<button class="btn primary" type="submit">Continue</button></form>' +
+        (wrong ? '<p class="fine scan-err">That PIN isn\'t right for ' + esc(sit.store) + ".</p>" : "") +
+        '<p class="fine">Shopping? This tag is for the cashier. <a href="' + page("item-" + esc(sit.id) + ".html") + '">See this item online</a>.</p>';
+      $("#pin-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = $("#pin-in").value.trim();
+        window.AT_SOLD.pinHash(shop.id, v).then(function (h) {
+          if (h !== shop.pin_hash) return askPin(true);
+          pin = v; try { localStorage.setItem(pinKey, v); } catch (err) {}
+          if (sit.status === "sold") done("This item is already marked sold on anythrift."); else ask();
+        });
+      });
+    };
+    var ask = function () {
+      scan.innerHTML = head() +
+        '<p class="lede">For shop staff at checkout: tap below when this item is sold, so it comes off anythrift right away.</p>' +
+        '<button type="button" class="btn primary scan-btn" id="scan-sold">Mark as sold</button>' +
+        '<p class="fine">Shopping? This tag is for the cashier. <a href="' + page("item-" + esc(sit.id) + ".html") + '">See this item online</a>.</p>';
+      $("#scan-sold").addEventListener("click", function () {
+        var b = this; b.disabled = true; b.textContent = "Marking…";
+        send(code).then(function () { sit.status = "sold"; done("Done. It's marked sold and comes off anythrift within a minute. Thank you!"); },
+          function () { b.disabled = false; b.textContent = "Mark as sold"; scan.insertAdjacentHTML("beforeend", '<p class="fine">Couldn\'t reach the internet. Check the connection and tap again.</p>'); });
+      });
+    };
+    document.title = "Mark sold · anythrift";
+    if (!sit || !code || !feed.form) {
+      scan.innerHTML = "<h1>Tag not recognized</h1><p>This QR code doesn't match an anythrift item. Please text or email anythrift so we can take it down by hand.</p>";
+    } else {
+      window.AT_SOLD.hash(code).then(function (h) {
+        if (h !== sit.sold_hash) { scan.innerHTML = "<h1>Tag not recognized</h1><p>This tag's code doesn't match item " + esc(sit.id) + ". Please let anythrift know.</p>"; return; }
+        var go = function () { if (sit.status === "sold") done("This item is already marked sold on anythrift."); else ask(); };
+        if (!shop || !shop.pin_hash) { scan.innerHTML = "<h1>Shop not set up</h1><p>Please let anythrift know.</p>"; return; }
+        if (!pin) return askPin(false);
+        window.AT_SOLD.pinHash(shop.id, pin).then(function (ph) {
+          if (ph !== shop.pin_hash) { try { localStorage.removeItem(pinKey); } catch (e) {} pin = ""; askPin(false); } else go();
+        });
+      });
+    }
+  }
+
+  if (!grid && !mapEl && !box && !scan) fire("page");
+}
+
+/* Sold scans: shop staff scan the QR on an anythrift tag at checkout (sold.html), which adds a row
+   to a Google Sheet. Before drawing the page we read that sheet and mark matching items sold.
+   A row only counts if its code hashes to the item's sold_hash, so nobody can mark items sold
+   without the physical tag. If the sheet is slow or down, the page still draws after 1.5s. */
+window.AT_SOLD = (function () {
+  function hex(buf) { return [].map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function hash(code) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(code).trim().toUpperCase())).then(function (b) { return hex(b).slice(0, 16); });
+  }
+  function pinHash(storeId, pin) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode("PIN:" + storeId + ":" + String(pin).trim())).then(function (b) { return hex(b).slice(0, 16); });
+  }
+  function parseCsv(t) {
+    var rows = [], row = [], f = "", q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  // Returns a promise of {itemId: true} for items whose latest valid scan is "sold" (an "UNDO:" scan reverses it).
+  function load(D) {
+    var feed = D && D.sold_feed;
+    if (!feed || !feed.csv || !window.fetch || !window.crypto || !crypto.subtle) return Promise.resolve({});
+    var byId = {}, shopOf = {};
+    (D.stores || []).forEach(function (s) { shopOf[s.name] = s; });
+    (D.items || []).forEach(function (i) { if (i.sold_hash) byId[i.id.toUpperCase()] = i; });
+    return fetch(feed.csv + "&_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var rows = parseCsv(t).slice(1);
+      return Promise.all(rows.map(function (r) {
+        var id = String(r[1] || "").trim().toUpperCase(), code = String(r[2] || "").trim().toUpperCase(), undo = code.indexOf("UNDO:") === 0;
+        if (undo) code = code.slice(5);
+        var parts = code.split("|"), it = byId[id], shop = it && shopOf[it.store];
+        if (!it || !shop || !shop.pin_hash || parts.length !== 2) return null;
+        return Promise.all([hash(parts[0]), pinHash(shop.id, parts[1])]).then(function (h) {
+          return h[0] === it.sold_hash && h[1] === shop.pin_hash ? { id: it.id, sold: !undo } : null;
+        });
+      }));
+    }).then(function (res) {
+      var out = {};
+      res.forEach(function (x) { if (x) { if (x.sold) out[x.id] = true; else delete out[x.id]; } });
+      return out;
+    });
+  }
+  return { hash: hash, pinHash: pinHash, load: load };
+})();
+
+(function () {
+  var D = window.ANYTHRIFT, started = false;
+  function go() { if (!started) { started = true; boot(); } }
+  if (!D || !D.sold_feed || !D.sold_feed.csv || document.body.classList.contains("no-sold-check")) { go(); return; }
+  var t = setTimeout(go, 1500);
+  window.AT_SOLD.load(D).then(function (sold) {
+    if (started) return;
+    D.items.forEach(function (i) { if (sold[i.id]) { i.status = "sold"; i.payment_link = ""; } });
+  }).catch(function () {}).then(function () { clearTimeout(t); go(); });
 })();

@@ -170,3 +170,13 @@ footer .logo{width:26px;height:26px}
 footer a{color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* sold.html (QR tag scans at the shop's register) */
+.scan { max-width: 30rem; margin: 1.5rem auto; }
+.scan-photo { width: 100%; max-height: 16rem; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 1rem; }
+.scan-btn { width: 100%; font-size: 1.15rem; padding: 1rem; margin: .75rem 0; }
+.scan-ok { font-size: 1.15rem; font-weight: 600; color: #1d5a41; }
+.linkish { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; font: inherit; cursor: pointer; }
+.pin-form { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .75rem 0; }
+.pin-form input { font-size: 1.4rem; letter-spacing: .3em; width: 6.5rem; padding: .5rem .6rem; border: 1px solid #c9c2b4; border-radius: 10px; }
+.scan-err { color: #a23b2a; }
